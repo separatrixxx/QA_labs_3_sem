@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "awesome": {
+      "options": {
+        "singleFile": true,
+        "reportLanguage": "ru"
+      }
+    }
+  }
+}

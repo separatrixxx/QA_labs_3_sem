@@ -1,0 +1,87 @@
+
+SETUP    S service_url
+SETUP    S http_client (fixtures used: service_url)
+SETUP    S tasks (fixtures used: http_client)
+        SETUP    F task_data (fixtures used: tasks)
+        tests/test_tasks.py::TestTasks::test_create_task (fixtures used: http_client, service_url, task_data, tasks).
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F stored_task (fixtures used: task_data, tasks)
+        tests/test_tasks.py::TestTasks::test_get_created_task (fixtures used: http_client, service_url, stored_task, task_data, tasks).
+        TEARDOWN F stored_task
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F stored_task (fixtures used: task_data, tasks)
+        tests/test_tasks.py::TestTasks::test_list_contains_created_task (fixtures used: http_client, service_url, stored_task, task_data, tasks).
+        TEARDOWN F stored_task
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F status['open']
+        tests/test_tasks.py::TestTasks::test_filter_by_status[open] (fixtures used: http_client, service_url, status, task_data, tasks).
+        TEARDOWN F status['open']
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F status['done']
+        tests/test_tasks.py::TestTasks::test_filter_by_status[done] (fixtures used: http_client, service_url, status, task_data, tasks).
+        TEARDOWN F status['done']
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F stored_task (fixtures used: task_data, tasks)
+        tests/test_tasks.py::TestTasks::test_replace_task (fixtures used: http_client, service_url, stored_task, task_data, tasks).
+        TEARDOWN F stored_task
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F stored_task (fixtures used: task_data, tasks)
+        tests/test_tasks.py::TestTasks::test_delete_task (fixtures used: http_client, service_url, stored_task, task_data, tasks).
+        TEARDOWN F stored_task
+        TEARDOWN F task_data
+        tests/test_tasks.py::TestTasks::test_get_unknown_task (fixtures used: http_client, service_url, tasks).
+        SETUP    F task_data (fixtures used: tasks)
+        tests/test_tasks.py::TestTasks::test_replace_unknown_task (fixtures used: http_client, service_url, task_data, tasks).
+        TEARDOWN F task_data
+        tests/test_tasks.py::TestTasks::test_delete_unknown_task (fixtures used: http_client, service_url, tasks).
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority[1]
+        tests/test_tasks.py::TestTasks::test_priority_bounds[lower] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority[1]
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority[3]
+        tests/test_tasks.py::TestTasks::test_priority_bounds[inside] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority[3]
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority[5]
+        tests/test_tasks.py::TestTasks::test_priority_bounds[upper] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority[5]
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority[0]
+        tests/test_tasks.py::TestTasks::test_invalid_priority[below] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority[0]
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority[6]
+        tests/test_tasks.py::TestTasks::test_invalid_priority[above] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority[6]
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F priority['3']
+        tests/test_tasks.py::TestTasks::test_invalid_priority[wrong-type] (fixtures used: http_client, priority, service_url, task_data, tasks).
+        TEARDOWN F priority['3']
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F title['']
+        tests/test_tasks.py::TestTasks::test_invalid_title[empty] (fixtures used: http_client, service_url, task_data, tasks, title).
+        TEARDOWN F title['']
+        TEARDOWN F task_data
+        SETUP    F task_data (fixtures used: tasks)
+        SETUP    F title['яяяяяяяяяяяяяяяяяя...яяяяяяяяяяяяяяяяяяя']
+        tests/test_tasks.py::TestTasks::test_invalid_title[over-limit] (fixtures used: http_client, service_url, task_data, tasks, title).
+        TEARDOWN F title['яяяяяяяяяяяяяяяяяя...яяяяяяяяяяяяяяяяяяя']
+        TEARDOWN F task_data
+        tests/test_tasks.py::TestTasks::test_list_rejects_unknown_status (fixtures used: http_client, service_url, tasks).
+TEARDOWN S tasks
+TEARDOWN S http_client
+TEARDOWN S service_url
+19 passed in 0.21s
